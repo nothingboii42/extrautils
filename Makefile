@@ -65,7 +65,7 @@ $(BINS):
 clean:
 	rm -rfv obj/
 	rm -fv *.o
-	rm -fv $(BINS) $(INIT)
+	rm -fv $(BINS) $(SBINS)
 	rm -fv man/*.gz
 
 install:
