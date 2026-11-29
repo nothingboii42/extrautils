@@ -52,8 +52,6 @@ void show_usage(void) {
     puts("    halt: Halt the device");
     puts("    poweroff: Poweroff the device");
     puts("    reboot: Reboot the device");
-    printf("\n");
-    puts("If you type unknown arguments, it will ignore it");
 }
 
 int main(int argc, char *argv[]) {
@@ -78,6 +76,7 @@ int main(int argc, char *argv[]) {
             return 1;
         }
     } else if (strcmp(name, "halt") == 0) {
+	sync();
         if (reboot(RB_HALT_SYSTEM) == -1) {
             return 1;
         }
@@ -100,6 +99,11 @@ int main(int argc, char *argv[]) {
 	printf("usage: %s [options]\n", argv[0]);
 	show_usage();
         return 0;
+    } else {
+	if (argc != 1) {
+	    show_usage();
+	    return 1;
+	}
     }
 
     // what pid are you init?
