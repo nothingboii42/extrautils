@@ -8,7 +8,8 @@ SBINS = \
 
 SHOBJ = \
 	obj/sh.o \
-	obj/shell.o
+	obj/shell.o \
+	obj/variables.o
 
 BINS = \
 	clear \
@@ -23,7 +24,8 @@ BINS = \
 	touch \
 	sh \
 	yes \
-	lsblk
+	lsblk \
+	tty
 
 all: $(BINS)
 $(BINS):
@@ -48,16 +50,19 @@ $(BINS):
 	$(CC) $(CFLAGS) obj/echo.o -o echo
 	$(CC) $(CFLAGS) obj/uname.o -o uname
 	gzip -vkf man/*.1
+	$(CC) $(CFLAGS) -c shell/variables.c -o obj/variables.o
 	$(CC) $(CFLAGS) obj/env.o -o env
 	$(CC) $(CFLAGS) obj/touch.o -o touch
 	$(CC) $(CFLAGS) -c init/init.c -o init.o
 	$(CC) $(CFLAGS) -I./shell -c shell/sh.c -o sh.o
-	$(CC) $(CFLAGS) -c shell/shell.c -o shell.o
+	$(CC) $(CFLAGS) -I./shell -c shell/shell.c -o shell.o
 	mv -fv *.o obj/
 	$(CC) $(CFLAGS) obj/init.o -o init/init
 	$(CC) $(CFLAGS) $(SHOBJ) -o sh
 	$(CC) $(CFLAGS) -c coreutils/yes.c -o obj/yes.o
+	$(CC) $(CFLAGS) -c coreutils/tty.c -o obj/tty.o
 	$(CC) $(CFLAGS) obj/yes.o -o yes
+	$(CC) $(CFLAGS) obj/tty.o -o tty
 	$(CC) $(CFLAGS) -c util-linux/lsblk.c -o obj/lsblk.o
 	$(CC) $(CFLAGS) obj/lsblk.o -o lsblk
 

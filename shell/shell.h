@@ -3,8 +3,7 @@
 #define SHELL_H
 #ifndef SHELL_H
 
-void spawn_shell(char type[]);
+void spawn_shell(void);
 void block_int(void);
-int exec_cmd(char *line[]);
 
 #endif /* -- shell.h -- */
