@@ -9,6 +9,7 @@
 #include <sys/reboot.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <fcntl.h>
 
 int poweroff(void) {
     if (reboot(RB_POWER_OFF) == -1) {

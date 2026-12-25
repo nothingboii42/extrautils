@@ -22,7 +22,7 @@ int main(int argc, char *argv[]) {
 
     FILE *file_update = fopen(argv[1], "r");
     if (file_update != NULL) {
-	if (utime(argv, NULL) == -1) {
+	if (utime(argv[1], NULL) == -1) {
 	    fclose(file_update);
 	    return 1;
 	}

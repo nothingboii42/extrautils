@@ -8,6 +8,7 @@
 #include <signal.h>
 #include "shell.h"
 #include "variables.h"
+#include <errno.h>
 
 // from sh.c
 extern char *name;
@@ -92,9 +93,17 @@ void spawn_shell(void) {
                     command = NULL;
 		    exit(0);
 		} else {
+		    char *endptr;
+		    errno = 0;
+		    long status = strtol(tokens[1], &endptr, 10);
+		    if (errno != 0 || *endptr != '\0' || endptr == tokens[1]) {
+			fprintf(stderr, "%s: numeric argument required\n", name);
+			_exit(2);
+		    }
+
 		    free(command);
 		    command = NULL;
-		    exit(tokens[1]);
+		    exit((int)status);
 		}
 
             } else if (strcmp(tokens[0], "cd") == 0) {

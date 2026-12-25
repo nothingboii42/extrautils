@@ -1,3 +1,5 @@
+# Merry Christmas!
+
 CC = gcc
 CFLAGS = -Wall -Wextra -g -O2 -march=native -mtune=native -ftree-vectorize -Wconversion -Wdouble-promotion -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fstack-clash-protection -fsanitize=address -fPIE -pipe  -fsanitize=undefined
 
@@ -25,7 +27,8 @@ BINS = \
 	sh \
 	yes \
 	lsblk \
-	tty
+	tty \
+	groups
 
 all: $(BINS)
 $(BINS):
@@ -65,6 +68,8 @@ $(BINS):
 	$(CC) $(CFLAGS) obj/tty.o -o tty
 	$(CC) $(CFLAGS) -c util-linux/lsblk.c -o obj/lsblk.o
 	$(CC) $(CFLAGS) obj/lsblk.o -o lsblk
+	$(CC) $(CFLAGS) -c coreutils/groups.c -o obj/groups.o
+	$(CC) $(CFLAGS) obj/groups.o -o groups
 
 .PHONY: clean install
 clean:
