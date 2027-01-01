@@ -1,3 +1,5 @@
+// pwd.c - print working directory
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>

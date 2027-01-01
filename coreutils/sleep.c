@@ -1,3 +1,5 @@
+// sleep.c - wait a certain amount of seconds
+
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>

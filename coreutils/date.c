@@ -1,3 +1,5 @@
+// date.c - show date
+
 #include <stdio.h>
 #include <time.h>
 

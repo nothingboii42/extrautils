@@ -1,4 +1,4 @@
-# Merry Christmas!
+# Happy New Year!!!
 
 CC = gcc
 CFLAGS = -Wall -Wextra -g -O2 -march=native -mtune=native -ftree-vectorize -Wconversion -Wdouble-promotion -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fstack-clash-protection -fsanitize=address -fPIE -pipe  -fsanitize=undefined
@@ -28,7 +28,8 @@ BINS = \
 	yes \
 	lsblk \
 	tty \
-	groups
+	groups \
+	nproc
 
 all: $(BINS)
 $(BINS):
@@ -70,6 +71,8 @@ $(BINS):
 	$(CC) $(CFLAGS) obj/lsblk.o -o lsblk
 	$(CC) $(CFLAGS) -c coreutils/groups.c -o obj/groups.o
 	$(CC) $(CFLAGS) obj/groups.o -o groups
+	$(CC) $(CFLAGS) -c coreutils/nproc.c -o obj/nproc.o
+	$(CC) $(CFLAGS) obj/nproc.o -o nproc
 
 .PHONY: clean install
 clean:

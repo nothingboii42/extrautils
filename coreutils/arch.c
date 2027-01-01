@@ -1,4 +1,4 @@
-// pretty basic
+// arch.c - show machine architecture
 #include <sys/utsname.h>
 #include <stdio.h>
 

@@ -1,3 +1,5 @@
+// echo.c - print text from stdin
+
 #include <stdio.h>
 
 int main(int argc, char *argv[]) {

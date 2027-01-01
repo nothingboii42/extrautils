@@ -1,4 +1,4 @@
-// merry christmas!!
+// groups.c - show what group a user is in
 
 #include <pwd.h>
 #include <stdio.h>

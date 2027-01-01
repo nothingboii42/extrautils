@@ -1,3 +1,5 @@
+// env.c - print env variables
+
 #include <stdio.h>
 
 extern char **environ;
